@@ -23,12 +23,17 @@ export class GameMap {
   private animatedTiles: any;
   private poisons: PoisonEntity[];
   private clouds: CloudEntity[];
+  private background: Phaser.GameObjects.TileSprite;
 
-  constructor(private scene: GameScene, private mapKey: string) {
+  constructor(
+    private scene: GameScene,
+    private mapKey: string,
+  ) {
     this.init();
   }
 
   init(): void {
+    this.addBackground();
     this.createMap();
     this.getAnimatedTiles();
     this.addPlatform();
@@ -36,6 +41,16 @@ export class GameMap {
     this.addPlayer();
     this.addMapComponents();
     this.addEventListeners();
+  }
+
+  addBackground(): void {
+    this.background = this.scene.add.tileSprite(
+      0,
+      0,
+      Constants.GAME_WIDTH,
+      Constants.GAME_HEIGHT,
+      'bg',
+    );
   }
 
   createMap(): void {
@@ -80,12 +95,12 @@ export class GameMap {
     this.player.addCollider(this.platform);
 
     this.player.addCollider(this.water, () =>
-      eventService.emit(Events.PLAYER_KILLED_ABS)
+      eventService.emit(Events.PLAYER_KILLED_ABS),
     );
     this.scene.cameraFollowTarget(
       this.player,
       this.map.widthInPixels,
-      this.map.heightInPixels
+      this.map.heightInPixels,
     );
   }
 
@@ -100,25 +115,25 @@ export class GameMap {
 
   addCoins(): void {
     const coinObjects = this.map.getObjectLayer(
-      Constants.MAP_LAYER_COINS
+      Constants.MAP_LAYER_COINS,
     )?.objects;
     coinObjects?.forEach(
       (coinObject) =>
-        new CoinEntity(this.scene, coinObject.x, coinObject.y, this.player)
+        new CoinEntity(this.scene, coinObject.x, coinObject.y, this.player),
     );
   }
 
   addEnemies(): void {
     this.enemies = [];
     const enemyObjects = this.map.getObjectLayer(
-      Constants.MAP_LAYER_GOOMBAS
+      Constants.MAP_LAYER_GOOMBAS,
     )?.objects;
     enemyObjects?.forEach((enemyObject) => {
       const enemy = new EnemyEntity(
         this.scene,
         enemyObject.x,
         enemyObject.y,
-        this.player
+        this.player,
       );
       enemy.addCollider(this.platform);
       enemy.addCollider(this.water, () => enemy.die());
@@ -139,7 +154,7 @@ export class GameMap {
         boxObject.x,
         boxObject.y,
         content,
-        this.player
+        this.player,
       );
       this.boxes.push(box);
     });
@@ -153,7 +168,7 @@ export class GameMap {
         this.scene,
         poisonObject.x,
         poisonObject.y - 16,
-        this.player
+        this.player,
       );
       this.poisons.push(poison);
     });
@@ -172,7 +187,7 @@ export class GameMap {
         cloudObject.x,
         cloudObject.y,
         borders,
-        this.player
+        this.player,
       );
       this.clouds.push(cloud);
     });
@@ -183,7 +198,7 @@ export class GameMap {
       this.scene,
       position.x + 8,
       position.y - 7,
-      this.player
+      this.player,
     );
     this.mushroom.addCollider(this.platform);
   }
@@ -193,13 +208,16 @@ export class GameMap {
   }
 
   addFlag(): void {
-    const flagObject = this.map.getObjectLayer(Constants.MAP_LAYER_FLAG)
-      ?.objects[0];
+    const mapFlag = this.map.getObjectLayer(Constants.MAP_LAYER_FLAG);
+    if (!mapFlag) {
+      throw Error('No map flag found!');
+    }
+    const flagObject = mapFlag.objects[0];
     const flag = new FlagEntity(
       this.scene,
       flagObject.x,
       flagObject.y,
-      this.player
+      this.player,
     );
   }
 
@@ -233,7 +251,7 @@ export class GameMap {
       tile.elapsedTime += delta;
       tile.elapsedTime %= animationDuration;
       const animationFrameIndex = Math.floor(
-        tile.elapsedTime / tile.tileAnimationData[0].duration
+        tile.elapsedTime / tile.tileAnimationData[0].duration,
       );
       tile.tile.index =
         tile.tileAnimationData[animationFrameIndex].tileid + tile.firstgid;

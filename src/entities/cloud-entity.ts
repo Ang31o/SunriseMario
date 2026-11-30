@@ -28,9 +28,9 @@ export default class CloudEntity extends BaseEntity {
 
   addSprite(): void {
     this.baseSprite = this.scene.add.sprite(0, 0, 'tiles', 481);
-    const bs = this.scene.add.sprite(-16, 0, 'tiles', 480);
-    const bs2 = this.scene.add.sprite(16, 0, 'tiles', 482);
-    this.add([this.baseSprite, bs, bs2]);
+    const cloudSpriteMiddle = this.scene.add.sprite(-16, 0, 'tiles', 480);
+    const cloudSpriteRight = this.scene.add.sprite(16, 0, 'tiles', 482);
+    this.add([this.baseSprite, cloudSpriteMiddle, cloudSpriteRight]);
   }
 
   setBodySizePosition(): void {

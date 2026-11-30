@@ -9,7 +9,8 @@ import MainScene from './scenes/main-scene';
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
   pixelArt: true,
-  backgroundColor: '#FFFFAC',
+  // backgroundColor: '#FFFFAC',
+  backgroundColor: '#000000',
   width: Constants.GAME_WIDTH,
   height: Constants.GAME_HEIGHT,
   parent: 'app',

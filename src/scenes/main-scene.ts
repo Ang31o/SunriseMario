@@ -45,6 +45,7 @@ export default class MainScene extends Phaser.Scene {
       margin: 1,
     });
     this.load.tilemapTiledJSON('main', './assets/maps/main.json');
+    this.load.image('bg', './assets/images/bg.png');
   }
 
   create() {
