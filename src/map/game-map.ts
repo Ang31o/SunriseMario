@@ -23,7 +23,7 @@ export class GameMap {
   private animatedTiles: any;
   private poisons: PoisonEntity[];
   private clouds: CloudEntity[];
-  private background: Phaser.GameObjects.TileSprite;
+  private background: Phaser.GameObjects.Sprite;
 
   constructor(
     private scene: GameScene,
@@ -41,17 +41,20 @@ export class GameMap {
     this.addPlayer();
     this.addMapComponents();
     this.addEventListeners();
+    window.m = this;
   }
 
   addBackground(): void {
-    this.background = this.scene.add.tileSprite(
-      0,
-      0,
-      Constants.GAME_WIDTH,
-      Constants.GAME_HEIGHT,
-      'bg',
-    );
+    this.background = this.scene.add
+      .sprite(0, 0, 'bg')
+      .setDisplaySize(Math.max(window.innerWidth, Constants.GAME_WIDTH), window.innerHeight)
+      .setOrigin(0, 0) // default origin is 0.5, so at (0,0) only a quarter was visible
+      .setScrollFactor(0); // stay fixed to the camera instead of scrolling away with the map
   }
+
+  onResize = (): void => {
+    this.background?.setDisplaySize(Math.max(window.innerWidth, Constants.GAME_WIDTH), window.innerHeight);
+  };
 
   createMap(): void {
     this.map = this.scene.make.tilemap({ key: this.mapKey });
@@ -234,6 +237,7 @@ export class GameMap {
     eventService.on(Events.PLAYER_DIE, this.onPlayerDie, this);
     eventService.on(Events.ADD_MUSHROOM, this.onAddMushroom, this);
     eventService.on(Events.COLLECTED_MUSHROOM, this.onCollectedMushroom, this);
+    window.addEventListener('resize', this.onResize);
   }
 
   destroy(): void {
@@ -241,6 +245,7 @@ export class GameMap {
     eventService.off(Events.PLAYER_DIE, this.onPlayerDie, this);
     eventService.off(Events.ADD_MUSHROOM, this.onAddMushroom, this);
     eventService.off(Events.COLLECTED_MUSHROOM, this.onCollectedMushroom, this);
+    window.removeEventListener('resize', this.onResize);
   }
 
   animateTiles(delta: number): void {
