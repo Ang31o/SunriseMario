@@ -120,6 +120,11 @@ export default class MainScene extends Phaser.Scene {
         onRelease: () => this.onPlayBtnRelease(),
       }
     );
+
+    this.input.keyboard.on('keydown-ENTER', () => {
+      if (GameState.gamePhase !== GamePhase.INIT && GameState.gamePhase !== GamePhase.GAME_OVER) return;
+      this.onPlayBtnRelease();
+    });
   }
 
   async addScoreSection(scoreUpdatedData?: ScoreListItemData): Promise<void> {

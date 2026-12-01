@@ -2,7 +2,7 @@
 
 ## Prio 1
 - [ ] Dodati shooting cvet sa planom kako bi to radilo
-- [ ] Dodati kontrole sa strelicama
+- [x] Dodati kontrole sa strelicama
 - [ ] Dodati biljku koja leci sporost (green Mario) ili uraditi da je time based ta sporost
 - [ ] Dodati elemente brda i dolina za paralax animaciju
 - 
