@@ -10,4 +10,6 @@ export enum Events {
   ADD_MUSHROOM = 'add-mushroom',
   COLLECTED_MUSHROOM = 'collected-mushroom',
   COLLECTED_POISON = 'collected-poison',
+  POISON_STARTED = 'poison-started',
+  POISON_CLEARED = 'poison-cleared',
 }

@@ -11,7 +11,9 @@ export class Constants {
   static PLAYER_JUMP_FORCE = -350;
   static PLAYER_SUPER_JUMP_FORCE = -400;
   static GAME_OVER_TIMEOUT = 1500;
+  static POISON_DURATION = 30000;
   static MAPS_COUNT = 2;
+  static POSION_TINT = 0x00ff00;
 
   static WELCOME_MSG = 'WELCOME';
   static CONGRATS_MSG = 'CONGRATS';

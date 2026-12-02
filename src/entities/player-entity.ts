@@ -9,6 +9,7 @@ export default class PlayerEntity extends BaseEntity {
   public superMario: boolean;
   public isImmortal: boolean;
   public isPoisoned: boolean;
+  private poisonTimer: Phaser.Time.TimerEvent;
   constructor(public scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y);
     this.setupBody(Phaser.Physics.Arcade.DYNAMIC_BODY);
@@ -60,10 +61,25 @@ export default class PlayerEntity extends BaseEntity {
   onCollectedPoison(): void {
     if (this.isPoisoned) return;
     this.blinkPlayerAnimation(() => {
-      this.baseSprite.setTint(0x00ff00);
+      this.baseSprite.setTint(Constants.POSION_TINT);
     });
     this.movementComponent.speed = Constants.DEFAULT_SPEED;
     this.isPoisoned = true;
+    this.poisonTimer = this.scene.time.delayedCall(
+      Constants.POISON_DURATION,
+      () => this.clearPoison()
+    );
+    eventService.emit(Events.POISON_STARTED, this.poisonTimer);
+  }
+
+  clearPoison(): void {
+    if (!this.isPoisoned || this.isDead) return;
+    this.poisonTimer?.remove();
+    this.poisonTimer = null;
+    this.baseSprite.clearTint();
+    this.movementComponent.speed = Constants.PLAYER_SPEED;
+    this.isPoisoned = false;
+    eventService.emit(Events.POISON_CLEARED);
   }
 
   removeSuperMario(): void {
@@ -140,6 +156,7 @@ export default class PlayerEntity extends BaseEntity {
   }
 
   destroy(fromScene?: boolean): void {
+    this.poisonTimer?.remove();
     eventService.off(Events.PLAYER_KILLED, this.die, this);
     eventService.off(Events.PLAYER_KILLED_ABS, this.onPlayerKilledAbs, this);
     eventService.off(Events.COLLECTED_MUSHROOM, this.onCollectedMushroom, this);
