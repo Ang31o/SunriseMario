@@ -12,4 +12,5 @@ export enum Events {
   COLLECTED_POISON = 'collected-poison',
   POISON_STARTED = 'poison-started',
   POISON_CLEARED = 'poison-cleared',
+  DEBUG_PLAYER_START_SAVE = 'debug-player-start-save',
 }

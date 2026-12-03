@@ -4,6 +4,7 @@ import { ControlsComponent } from './components/controls-component';
 import { Events } from '../events/events';
 import eventService from '../events/event-service';
 import { Constants } from '../constants';
+import { devStorage } from '../debug/dev-storage';
 
 export default class PlayerEntity extends BaseEntity {
   public superMario: boolean;
@@ -148,7 +149,17 @@ export default class PlayerEntity extends BaseEntity {
     this.die();
   }
 
+  onDebugStartSave(): void {
+    if (!import.meta.env.DEV) return; // lets the build drop dev-storage
+    const position = { x: Math.round(this.x), y: Math.round(this.y) };
+    devStorage.set('playerStart', position);
+    console.log(`[debug] Start position saved: ${position.x}, ${position.y}`);
+  }
+
   addEventListeners(): void {
+    if (import.meta.env.DEV) {
+      eventService.on(Events.DEBUG_PLAYER_START_SAVE, this.onDebugStartSave, this);
+    }
     eventService.on(Events.PLAYER_KILLED, this.die, this);
     eventService.on(Events.PLAYER_KILLED_ABS, this.onPlayerKilledAbs, this);
     eventService.on(Events.COLLECTED_MUSHROOM, this.onCollectedMushroom, this);
@@ -157,6 +168,9 @@ export default class PlayerEntity extends BaseEntity {
 
   destroy(fromScene?: boolean): void {
     this.poisonTimer?.remove();
+    if (import.meta.env.DEV) {
+      eventService.off(Events.DEBUG_PLAYER_START_SAVE, this.onDebugStartSave, this);
+    }
     eventService.off(Events.PLAYER_KILLED, this.die, this);
     eventService.off(Events.PLAYER_KILLED_ABS, this.onPlayerKilledAbs, this);
     eventService.off(Events.COLLECTED_MUSHROOM, this.onCollectedMushroom, this);

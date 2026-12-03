@@ -47,4 +47,11 @@ const config: Phaser.Types.Core.GameConfig = {
   scene: [MainScene, GameScene, UiScene],
 };
 
-export default new Phaser.Game(config);
+const game = new Phaser.Game(config);
+
+// Debug panel is loaded only in dev mode, so it is excluded from production builds
+if (import.meta.env.DEV) {
+  import('./debug/debug-gui').then(({ initDebugGui }) => initDebugGui(game));
+}
+
+export default game;

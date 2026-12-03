@@ -1,4 +1,5 @@
 import { Constants } from '../constants';
+import { devStorage } from '../debug/dev-storage';
 import { BoxEntity } from '../entities/box-entity';
 import CloudEntity from '../entities/cloud-entity';
 import { CoinEntity } from '../entities/coin-entity';
@@ -41,7 +42,6 @@ export class GameMap {
     this.addPlayer();
     this.addMapComponents();
     this.addEventListeners();
-    window.m = this;
   }
 
   addBackground(): void {
@@ -93,7 +93,8 @@ export class GameMap {
   }
 
   addPlayer() {
-    this.player = new PlayerEntity(this.scene, 25, 100);
+    const { x, y } = this.getPlayerPosition();
+    this.player = new PlayerEntity(this.scene, x, y);
     // this.player = new PlayerEntity(this.scene, 1980, 100);
     this.player.addCollider(this.platform);
 
@@ -261,6 +262,11 @@ export class GameMap {
       tile.tile.index =
         tile.tileAnimationData[animationFrameIndex].tileid + tile.firstgid;
     });
+  }
+
+  getPlayerPosition(): { x: number, y: number } {
+    const def = { x: 25, y: 100 };
+    return import.meta.env.DEV ? devStorage.get('playerStart') ?? def : def;
   }
 
   update(time: number, delta: number): void {

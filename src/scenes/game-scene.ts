@@ -7,7 +7,7 @@ import { EnemyAnims } from '../anims/enemy-anims';
 import { GameState } from '../state/game-state';
 
 export default class GameScene extends Phaser.Scene {
-  private gameMap: GameMap;
+  public gameMap: GameMap;
 
   constructor() {
     super('game-scene');

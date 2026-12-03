@@ -15,7 +15,8 @@
     "module": "es2020",
     "lib": ["esnext", "dom", "ScriptHost"],
     "resolveJsonModule": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "noEmit": true
   },
   "include": ["src/**/*", "node_modules/phaser3-rex-plugins-types"],
   "exclude": ["node_modules/", "build/", "assets/"]
