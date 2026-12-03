@@ -1,5 +1,5 @@
 import { Constants } from '../constants';
-import { devStorage } from '../debug/dev-storage';
+import { devStorage } from '../cheats/dev-storage';
 import { BoxEntity } from '../entities/box-entity';
 import CloudEntity from '../entities/cloud-entity';
 import { CoinEntity } from '../entities/coin-entity';

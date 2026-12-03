@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import GUI from 'lil-gui';
-import type GameScene from '../scenes/game-scene';
 import eventService from '../events/event-service';
 import { Events } from '../events/events';
 import { devStorage } from './dev-storage';
@@ -9,7 +8,7 @@ import { devStorage } from './dev-storage';
  * Dev-only debug panel. Loaded from main.ts only when import.meta.env.DEV is true.
  * Add new buttons with: addAction(folder, 'Label', () => { ... });
  */
-export function initDebugGui(game: Phaser.Game): GUI {
+export function initCheatsGui(game: Phaser.Game): GUI {
   const gui = new GUI({ title: 'Cheats' });
   gui.domElement.style.left = '0';
   gui.domElement.style.right = 'auto';
@@ -38,6 +37,9 @@ export function initDebugGui(game: Phaser.Game): GUI {
   addAction(playerFolder, 'Reset Start Position', () => {
     devStorage.remove('playerStart');
     console.log('[debug] Start position reset');
+  });
+  addAction(playerFolder, 'Upgrade', () => {
+    eventService.emit(Events.COLLECTED_MUSHROOM);
   });
 
   return gui;

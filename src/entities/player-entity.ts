@@ -4,7 +4,7 @@ import { ControlsComponent } from './components/controls-component';
 import { Events } from '../events/events';
 import eventService from '../events/event-service';
 import { Constants } from '../constants';
-import { devStorage } from '../debug/dev-storage';
+import { devStorage } from '../cheats/dev-storage';
 
 export default class PlayerEntity extends BaseEntity {
   public superMario: boolean;

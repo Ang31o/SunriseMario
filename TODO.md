@@ -9,7 +9,9 @@
 ## Prio 2
 - [ ] Dodati propadajuce platforme za level 1
 - [ ] Dodati opcije u Debug:
+  - [x] Save player position
   - [ ] Menjanje level-a
+  - [ ] Upgrade za veceg Maria i pucanje
 
 ## Prio 3
 - [ ] Uraditi lepsu animaciju za sakupljanje coin-a

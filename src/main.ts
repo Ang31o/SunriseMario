@@ -51,7 +51,7 @@ const game = new Phaser.Game(config);
 
 // Debug panel is loaded only in dev mode, so it is excluded from production builds
 if (import.meta.env.DEV) {
-  import('./debug/debug-gui').then(({ initDebugGui }) => initDebugGui(game));
+  import('./cheats/cheats-gui').then(({ initCheatsGui: initDebugGui }) => initDebugGui(game));
 }
 
 export default game;
