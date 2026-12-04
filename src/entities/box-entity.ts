@@ -48,6 +48,8 @@ export class BoxEntity extends BaseEntity {
       this.addCoinSprite();
     } else if (this.content.type === 'mushrooms') {
       this.addMushroom();
+    } else if (this.content.type === 'flower') {
+      this.addFlower();
     }
   }
 
@@ -67,6 +69,14 @@ export class BoxEntity extends BaseEntity {
 
   addMushroom(): void {
     eventService.emit(Events.ADD_MUSHROOM, { x: this.x, y: this.y });
+    this.collectedCount++;
+    if (this.collectedCount === this.content.amount) {
+      this.closeBox();
+    }
+  }
+
+  addFlower(): void {
+    eventService.emit(Events.ADD_FLOWER, { x: this.x, y: this.y });
     this.collectedCount++;
     if (this.collectedCount === this.content.amount) {
       this.closeBox();

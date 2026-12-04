@@ -1,7 +1,8 @@
 # TODO
 
 ## Prio 1
-- [ ] Dodati shooting cvet sa planom kako bi to radilo
+- [x] Dodati cvet kao collectable 
+- [ ] Dodati funkcionalnost za pucanje sa planom kako bi to radilo
 - [x] Dodati kontrole sa strelicama
 - [x] Dodati biljku koja leci sporost (green Mario) ili uraditi da je time based ta sporost
 - [ ] Dodati elemente brda i dolina za paralax animaciju

@@ -11,6 +11,7 @@ import { PoisonEntity } from '../entities/poison-entity';
 import eventService from '../events/event-service';
 import { Events } from '../events/events';
 import GameScene from '../scenes/game-scene';
+import { FlowerEntity } from '../entities/flower-entity';
 
 export class GameMap {
   public map!: Phaser.Tilemaps.Tilemap;
@@ -21,6 +22,7 @@ export class GameMap {
   private water: Phaser.Tilemaps.TilemapLayer;
   private boxes: BoxEntity[];
   private mushroom: MushroomEntity;
+  private flower: FlowerEntity;
   private animatedTiles: any;
   private poisons: PoisonEntity[];
   private clouds: CloudEntity[];
@@ -207,8 +209,21 @@ export class GameMap {
     this.mushroom.addCollider(this.platform);
   }
 
+  onAddFlower(position: { x: number; y: number }): void {
+    this.flower = new FlowerEntity(
+      this.scene,
+      position.x + 8,
+      position.y,
+      this.player,
+    );
+  }
+
   onCollectedMushroom(): void {
     delete this.mushroom;
+  }
+
+  onCollectedFlower(): void {
+    delete this.flower;
   }
 
   addFlag(): void {
@@ -237,7 +252,9 @@ export class GameMap {
     eventService.on(Events.ENEMY_DIE, this.onEnemyDie, this);
     eventService.on(Events.PLAYER_DIE, this.onPlayerDie, this);
     eventService.on(Events.ADD_MUSHROOM, this.onAddMushroom, this);
+    eventService.on(Events.ADD_FLOWER, this.onAddFlower, this);
     eventService.on(Events.COLLECTED_MUSHROOM, this.onCollectedMushroom, this);
+    eventService.on(Events.COLLECTED_FLOWER, this.onCollectedFlower, this);
     window.addEventListener('resize', this.onResize);
   }
 
@@ -245,7 +262,9 @@ export class GameMap {
     eventService.off(Events.ENEMY_DIE, this.onEnemyDie, this);
     eventService.off(Events.PLAYER_DIE, this.onPlayerDie, this);
     eventService.off(Events.ADD_MUSHROOM, this.onAddMushroom, this);
+    eventService.off(Events.ADD_FLOWER, this.onAddFlower, this);
     eventService.off(Events.COLLECTED_MUSHROOM, this.onCollectedMushroom, this);
+    eventService.off(Events.COLLECTED_FLOWER, this.onCollectedFlower, this);
     window.removeEventListener('resize', this.onResize);
   }
 
