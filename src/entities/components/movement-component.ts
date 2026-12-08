@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { BaseEntity } from '../base-entity';
 import { Direction } from '../../core/enums/direction.enum';
 import { Constants } from '../../constants';
+import { Movement } from '../../core/interfaces/movement.interface';
 
 export class MovementComponent extends Phaser.GameObjects.GameObject {
   public speed: number;
@@ -12,7 +13,7 @@ export class MovementComponent extends Phaser.GameObjects.GameObject {
   constructor(
     public scene: Phaser.Scene,
     public entity: BaseEntity,
-    public config?: any
+    public config?: Movement
   ) {
     super(scene, 'movement-component');
     this.init();

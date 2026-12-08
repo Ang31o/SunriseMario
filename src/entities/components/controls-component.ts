@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { MovementComponent } from './movement-component';
 import { BaseEntity } from '../base-entity';
 import { Direction } from '../../core/enums/direction.enum';
+import { Movement } from '../../core/interfaces/movement.interface';
 
 export class ControlsComponent extends MovementComponent {
   private keyA: Phaser.Input.Keyboard.Key;
@@ -14,7 +15,7 @@ export class ControlsComponent extends MovementComponent {
   constructor(
     public scene: Phaser.Scene,
     public entity: BaseEntity,
-    public config?: any
+    public config?: Movement
   ) {
     super(scene, entity, config);
     this.init();
